@@ -1,0 +1,5 @@
+﻿$ alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_space_status, space status / lease / reservation / reminder schema
+EXIT=0

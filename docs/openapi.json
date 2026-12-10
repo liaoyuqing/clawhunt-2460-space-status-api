@@ -1,0 +1,986 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Member Space Sales Workbench - Space Status & Expiring Leases",
+    "description": "Space-status queries, occupancy/contracted rate summary, expiring-lease listing and member-manager renewal reminders.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Healthz",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Healthz Healthz Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sales/space-status": {
+      "get": {
+        "tags": [
+          "space-status"
+        ],
+        "summary": "Get Space Status",
+        "operationId": "get_space_status_api_sales_space_status_get",
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Site Id"
+            }
+          },
+          {
+            "name": "building",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Building"
+            }
+          },
+          {
+            "name": "floor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Floor"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "00000000-0000-0000-0000-0000000000aa",
+              "title": "X-Actor-Id"
+            }
+          },
+          {
+            "name": "x-actor-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "consultant",
+              "title": "X-Actor-Role"
+            }
+          },
+          {
+            "name": "x-actor-name",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "Consultant A",
+              "title": "X-Actor-Name"
+            }
+          },
+          {
+            "name": "x-org-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "11111111-1111-1111-1111-111111111111",
+              "title": "X-Org-Id"
+            }
+          },
+          {
+            "name": "x-site-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "22222222-2222-2222-2222-222222222222",
+              "title": "X-Site-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpaceStatusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sales/space-status/summary": {
+      "get": {
+        "tags": [
+          "space-status"
+        ],
+        "summary": "Get Space Status Summary",
+        "operationId": "get_space_status_summary_api_sales_space_status_summary_get",
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Site Id"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Date"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "00000000-0000-0000-0000-0000000000aa",
+              "title": "X-Actor-Id"
+            }
+          },
+          {
+            "name": "x-actor-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "consultant",
+              "title": "X-Actor-Role"
+            }
+          },
+          {
+            "name": "x-actor-name",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "Consultant A",
+              "title": "X-Actor-Name"
+            }
+          },
+          {
+            "name": "x-org-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "11111111-1111-1111-1111-111111111111",
+              "title": "X-Org-Id"
+            }
+          },
+          {
+            "name": "x-site-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "22222222-2222-2222-2222-222222222222",
+              "title": "X-Site-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sales/leases/expiring": {
+      "get": {
+        "tags": [
+          "leases"
+        ],
+        "summary": "Get Expiring",
+        "operationId": "get_expiring_api_sales_leases_expiring_get",
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Site Id"
+            }
+          },
+          {
+            "name": "within_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 7,
+              "title": "Within Days"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "00000000-0000-0000-0000-0000000000aa",
+              "title": "X-Actor-Id"
+            }
+          },
+          {
+            "name": "x-actor-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "consultant",
+              "title": "X-Actor-Role"
+            }
+          },
+          {
+            "name": "x-actor-name",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "Consultant A",
+              "title": "X-Actor-Name"
+            }
+          },
+          {
+            "name": "x-org-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "11111111-1111-1111-1111-111111111111",
+              "title": "X-Org-Id"
+            }
+          },
+          {
+            "name": "x-site-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "22222222-2222-2222-2222-222222222222",
+              "title": "X-Site-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExpiringLeasesOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sales/leases/{lease_id}/remind-member-manager": {
+      "post": {
+        "tags": [
+          "leases"
+        ],
+        "summary": "Remind",
+        "operationId": "remind_api_sales_leases__lease_id__remind_member_manager_post",
+        "parameters": [
+          {
+            "name": "lease_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Lease Id"
+            }
+          },
+          {
+            "name": "x-actor-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "00000000-0000-0000-0000-0000000000aa",
+              "title": "X-Actor-Id"
+            }
+          },
+          {
+            "name": "x-actor-role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "consultant",
+              "title": "X-Actor-Role"
+            }
+          },
+          {
+            "name": "x-actor-name",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "Consultant A",
+              "title": "X-Actor-Name"
+            }
+          },
+          {
+            "name": "x-org-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "11111111-1111-1111-1111-111111111111",
+              "title": "X-Org-Id"
+            }
+          },
+          {
+            "name": "x-site-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "22222222-2222-2222-2222-222222222222",
+              "title": "X-Site-Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReminderOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ExpiringLeaseOut": {
+        "properties": {
+          "lease_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lease Id"
+          },
+          "enterprise_name": {
+            "type": "string",
+            "title": "Enterprise Name"
+          },
+          "unit_code": {
+            "type": "string",
+            "title": "Unit Code"
+          },
+          "building": {
+            "type": "string",
+            "title": "Building"
+          },
+          "floor": {
+            "type": "integer",
+            "title": "Floor"
+          },
+          "seat_count": {
+            "type": "integer",
+            "title": "Seat Count"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "End Date"
+          },
+          "days_remaining": {
+            "type": "integer",
+            "title": "Days Remaining"
+          },
+          "contract_no": {
+            "type": "string",
+            "title": "Contract No"
+          },
+          "original_consultant": {
+            "type": "string",
+            "title": "Original Consultant"
+          },
+          "handover_manager": {
+            "type": "string",
+            "title": "Handover Manager"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lease_id",
+          "enterprise_name",
+          "unit_code",
+          "building",
+          "floor",
+          "seat_count",
+          "end_date",
+          "days_remaining",
+          "contract_no",
+          "original_consultant",
+          "handover_manager"
+        ],
+        "title": "ExpiringLeaseOut"
+      },
+      "ExpiringLeasesOut": {
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Site Id"
+          },
+          "within_days": {
+            "type": "integer",
+            "title": "Within Days"
+          },
+          "leases": {
+            "items": {
+              "$ref": "#/components/schemas/ExpiringLeaseOut"
+            },
+            "type": "array",
+            "title": "Leases"
+          }
+        },
+        "type": "object",
+        "required": [
+          "site_id",
+          "within_days",
+          "leases"
+        ],
+        "title": "ExpiringLeasesOut"
+      },
+      "FloorGroupOut": {
+        "properties": {
+          "building": {
+            "type": "string",
+            "title": "Building"
+          },
+          "floor": {
+            "type": "integer",
+            "title": "Floor"
+          },
+          "units": {
+            "items": {
+              "$ref": "#/components/schemas/UnitOut"
+            },
+            "type": "array",
+            "title": "Units"
+          }
+        },
+        "type": "object",
+        "required": [
+          "building",
+          "floor",
+          "units"
+        ],
+        "title": "FloorGroupOut"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "RatioOut": {
+        "properties": {
+          "numerator": {
+            "type": "integer",
+            "title": "Numerator"
+          },
+          "denominator": {
+            "type": "integer",
+            "title": "Denominator"
+          },
+          "rate": {
+            "type": "number",
+            "title": "Rate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "numerator",
+          "denominator",
+          "rate"
+        ],
+        "title": "RatioOut"
+      },
+      "ReminderOut": {
+        "properties": {
+          "lease_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Lease Id"
+          },
+          "reminded_at": {
+            "type": "string",
+            "title": "Reminded At"
+          },
+          "next_allowed_at": {
+            "type": "string",
+            "title": "Next Allowed At"
+          },
+          "member_manager": {
+            "type": "string",
+            "title": "Member Manager"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lease_id",
+          "reminded_at",
+          "next_allowed_at",
+          "member_manager"
+        ],
+        "title": "ReminderOut"
+      },
+      "SpaceStatusOut": {
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Site Id"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "as_of_cache": {
+            "type": "string",
+            "title": "As Of Cache",
+            "description": "'hit' when served from Redis, otherwise 'miss'"
+          },
+          "viewer_role": {
+            "type": "string",
+            "title": "Viewer Role"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/FloorGroupOut"
+            },
+            "type": "array",
+            "title": "Groups"
+          }
+        },
+        "type": "object",
+        "required": [
+          "site_id",
+          "date",
+          "as_of_cache",
+          "viewer_role",
+          "groups"
+        ],
+        "title": "SpaceStatusOut"
+      },
+      "SummaryGroupOut": {
+        "properties": {
+          "building": {
+            "type": "string",
+            "title": "Building"
+          },
+          "floor": {
+            "type": "integer",
+            "title": "Floor"
+          },
+          "product_type": {
+            "type": "string",
+            "title": "Product Type"
+          },
+          "total_rentable_seats": {
+            "type": "integer",
+            "title": "Total Rentable Seats"
+          },
+          "rented_seats": {
+            "type": "integer",
+            "title": "Rented Seats"
+          },
+          "pending_start_seats": {
+            "type": "integer",
+            "title": "Pending Start Seats"
+          },
+          "reserved_seats": {
+            "type": "integer",
+            "title": "Reserved Seats"
+          },
+          "vacant_seats": {
+            "type": "integer",
+            "title": "Vacant Seats"
+          },
+          "expiring_within_30d_seats": {
+            "type": "integer",
+            "title": "Expiring Within 30D Seats"
+          },
+          "occupancy_rate": {
+            "$ref": "#/components/schemas/RatioOut"
+          },
+          "contracted_rate": {
+            "$ref": "#/components/schemas/RatioOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "building",
+          "floor",
+          "product_type",
+          "total_rentable_seats",
+          "rented_seats",
+          "pending_start_seats",
+          "reserved_seats",
+          "vacant_seats",
+          "expiring_within_30d_seats",
+          "occupancy_rate",
+          "contracted_rate"
+        ],
+        "title": "SummaryGroupOut"
+      },
+      "SummaryOut": {
+        "properties": {
+          "site_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Site Id"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "as_of_cache": {
+            "type": "string",
+            "title": "As Of Cache"
+          },
+          "viewer_role": {
+            "type": "string",
+            "title": "Viewer Role"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/SummaryGroupOut"
+          },
+          "by_floor_and_product": {
+            "items": {
+              "$ref": "#/components/schemas/SummaryGroupOut"
+            },
+            "type": "array",
+            "title": "By Floor And Product"
+          }
+        },
+        "type": "object",
+        "required": [
+          "site_id",
+          "date",
+          "as_of_cache",
+          "viewer_role",
+          "totals",
+          "by_floor_and_product"
+        ],
+        "title": "SummaryOut"
+      },
+      "UnitOut": {
+        "properties": {
+          "unit_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Unit Id"
+          },
+          "building": {
+            "type": "string",
+            "title": "Building"
+          },
+          "floor": {
+            "type": "integer",
+            "title": "Floor"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "product_type": {
+            "type": "string",
+            "title": "Product Type"
+          },
+          "seat_count": {
+            "type": "integer",
+            "title": "Seat Count"
+          },
+          "coordinate_x": {
+            "type": "integer",
+            "title": "Coordinate X"
+          },
+          "coordinate_y": {
+            "type": "integer",
+            "title": "Coordinate Y"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "rented",
+              "pending_start",
+              "reserved",
+              "vacant"
+            ],
+            "title": "Status"
+          },
+          "enterprise_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enterprise Name"
+          },
+          "reservation_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reservation Label"
+          },
+          "lead_enterprise_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Enterprise Name"
+          },
+          "reserver_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reserver Name"
+          },
+          "reservation_expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reservation Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unit_id",
+          "building",
+          "floor",
+          "code",
+          "product_type",
+          "seat_count",
+          "coordinate_x",
+          "coordinate_y",
+          "status"
+        ],
+        "title": "UnitOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
