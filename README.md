@@ -1,6 +1,6 @@
 # 会员空间平台 · 房态、出租率与到期租约查询接口
 
-销 售工作台的后端接口：房态查询、出租率汇总、到期租约清单、会员经理续约提醒。
+销售工作台的后端接口：房态查询、出租率汇总、到期租约清单、会员经理续约提醒。
 
 * Python 3.11+ / FastAPI / SQLAlchemy 2 / Alembic / PostgreSQL 16 / Redis 7
 * 业务表统一含 `id(UUID)`、`org_id`、`site_id`、`created_at`、`created_by`、`updated_at`、`deleted_at`（软删除）
